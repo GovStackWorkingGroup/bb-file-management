@@ -1,5 +1,41 @@
 # Changelog
 
+## Draft v0.7, module layout of the Specification Framework
+
+Based on v0.5; the API trial of v0.6 is not carried over, and the specification stays at specification maturity 1.
+
+### Changed
+
+- **Folder structure** follows the Specification Framework (`development` branch): `modules/core/` and `modules/extensions/<id>/`, each with an `introduction.md` and a `functionalities/` folder. The folders `requirements/` and `conformance-modules/` are gone; the module pages are now the modules' introductions.
+- **"Conformance modules" renamed "modules"** throughout. `metadata.yml` no longer lists the modules; each extension is declared in the front matter of its introduction (`id`, `status: DRAFT`, `title`, `description`, `requires`). The core introduction has a `title` and a `description`.
+- Functionality files carry `conformance` (`CORE` or `EXTENSION`) and `extension` again, matching their folder.
+- `introduction/technical-overview.md` renamed `technical_overview.md`, and restructured into *Market assessment* and *Core and extensions*, with *What a conformance claim looks like* and *How the core and extensions divide the capabilities*. The functionalities table and the functionality map moved into the module introductions, one map per module.
+- Module introductions: *What the core guarantees* and *Why choose this extension?* replace *Why choose this conformance module?*; the functionalities table shows what each functionality realises and its description, followed by a functionality map.
+- `introduction/references.yml` replaced by `references.md`, in the style of the Chicago Manual of Style, with the GovStack publications the text cites.
+- `terminology.yml` in the format of GovStack Terminologies (`terms` with `term`, `definition`, `urn`, `origin`, `source`, `notes`, `related`). "Conformance module" became "module".
+- Body chapter *Description* of every functionality file renamed *Introduction*.
+- Each workflow has a heading and a short explanation: the construction permit example for File Storage, Classification and Retention, Records Processes and Issued Document Access, a generic example for Records Capture and Collaborative Editing. "Building permit" became "construction permit" everywhere, so that the specification uses one running example.
+- Scope: both extensions are named as `DRAFT` and not yet claimable.
+- MET-17 (erasure request for a data subject) moved from *Metadata and Search* to *File Storage*, next to purging (STO-8), and offers pseudonymisation with blocked access as an alternative to purging, as in the first functionality list of the Working Group.
+- `metadata.yml`: version 0.7-draft and `maturity: 1`.
+
+### Added
+
+- `mutability` on all requirements: 14 `IMMUTABLE`, 15 `REPLACEABLE`, 113 `EXTENSIBLE`.
+- Terminology: a Static File can be opened for co-editing without making a copy, and then becomes a Working Document under the same identifier (answer to the open question).
+
+### Removed
+
+- *Data structures* draft chapters of all functionality files.
+- Every reference to `govstack:ra:credentials` and to Domain Reference Architectures: the statement that none exists for document and records management, the Credentials Reference Architecture paragraph in the purpose and the relationship in the scope, the reference in *Covered* and *Not covered*, the label in the purpose diagram, and the mention of the Trust Framework Reference Architecture in DOC-5.
+- Issued Document Access: the note that all its requirements are RECOMMENDED for now.
+- Eight RECOMMENDED requirements that cover niche use cases: MET-8 (search within one character edit), ACT-8 (syslog export), STO-19 (second manager approves an early purge), PRC-17 (automated agent completes an approve or sign step after confirmation), PRC-18 (step assigned to the starter's manager), ACC-15 (time-limited override of access rules), WRK-12 (Working Document derived from a Records Document) and DOC-9 (private Container for each data subject).
+- References: MoReq2010, ISO 16175-1:2020, and IETF RFC 5424 (Syslog), which no requirement cites after ACT-8 was removed.
+
+### Fixed
+
+- Federated sharing through Open Cloud Mesh is WRK-11, not WRK-12, in the introduction of Collaborative Editing, the interfaces of the extension and the reference software.
+
 ## Draft v0.5, second review of the File Management core
 
 Applies the decisions of the second review, which looked for statements that can go, and renames two functionalities.
@@ -18,7 +54,6 @@ Applies the decisions of the second review, which looked for statements that can
 - Module page: the actor and the interface *Identity provider* are removed, because identity is inherited from the cross-functional requirements.
 - *Data structures* of File Storage no longer repeats the fields of a File; they are listed in *Metadata and Search*.
 - Descriptions of File Storage, Metadata and Search, Access Control and Usage Reporting no longer list the requirements label by label.
-- The File Management core now has 64 requirements, 20 REQUIRED and 44 RECOMMENDED (after the first review: 67, 20 and 47).
 
 ## Draft v0.5, review of the File Management core
 
@@ -43,7 +78,6 @@ Applies the decisions of the per-requirement review of the File Management core.
 - Module page: reworded *Why choose this conformance module?* and the first use case, added the actors Official and Identity provider and the interfaces Share page and Identity provider, removed CMIS.
 - Functionality descriptions no longer state RECOMMENDED behaviour as a guarantee.
 - Metadata fields are of three kinds: system, reserved and custom.
-- The File Management core now has 67 requirements, 20 REQUIRED and 47 RECOMMENDED (before: 63, 17 and 46). The Records Management extension has 71, 26 REQUIRED and 45 RECOMMENDED.
 
 ## Draft v0.5 (test branch)
 
