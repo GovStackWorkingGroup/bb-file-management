@@ -49,9 +49,7 @@ A common specification matters here for three reasons. The first is **replaceabi
 
 The Document Management Building Block operates within the GovStack Architecture, and every conformant software solution meets the GovStack cross-functional requirements.
 
-No Domain Reference Architecture for document and records management exists yet. The Working Group describes the domain context here in the Building Block's own terms, and reports the gap to the Architecture Working Group. Two kinds of process logic surround the Building Block, and both are needed: **intra-system records processes**, which move a document through edit, review, approval and signature steps inside one system and are specified here in the Records Management extension; and **cross-system orchestration**, which moves work between systems and belongs to the Workflow Building Block or another process engine.
-
-In the Credentials Reference Architecture (`govstack:ra:credentials`), the Building Block performs no role of its own. It is the authoritative source behind a **Credential Issuer** for issued documents, such as permits and certificates, which a citizen's wallet refers to. The obligations it has in that context are in *Issued Document Access*, part of the Records Management extension.
+Two kinds of process logic surround the Building Block, and both are needed: **intra-system records processes**, which move a document through edit, review, approval and signature steps inside one system and are specified here in the Records Management extension; and **cross-system orchestration**, which moves work between systems and belongs to the Workflow Building Block or another process engine.
 
 The Building Block commonly works with:
 
@@ -78,7 +76,7 @@ flowchart LR
   IM["Information Mediator BB"]
   Other["Other administration's<br/>document management system"]
   Archive["Central government archive"]
-  Issuer["Credential Issuer<br/>(govstack:ra:credentials)"]
+  Issuer["Credential issuer"]
   CMS["Content Management System BB"]
 
   Citizen --> Service

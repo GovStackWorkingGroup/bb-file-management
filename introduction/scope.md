@@ -10,16 +10,16 @@ This document specifies the Document Management Building Block, a software compo
 
 It is applicable to any software solution claiming conformance to `govstack:spec:bb:dms`.
 
-The specification is divided into three conformance modules: the File Management core and two extensions. A conformant software solution meets the File Management core. It may also claim one or both of these extensions, and meets every requirement of each extension it claims:
+The specification is divided into three modules: the File Management core and two extensions. A conformant software solution meets the File Management core. Once published, it may also claim one or both of these extensions, and then meets every requirement of each extension it claims:
 
 - Working Document Collaboration: editing Working Documents at the same time in a browser and on synchronised devices, with guests and partner organisations, and seeing who changed what.
 - Records Management: managing Records Documents from declaration through predefined processes, finalization, classification and retention to disposition or archival transfer, with a complete audit trail.
 
+Both extensions are `DRAFT` and cannot be claimed yet.
+
 ## Relationships
 
 This document extends `govstack:spec:cfr`. A conformant software solution meets the requirements of both.
-
-The Document Management Building Block performs no role in a Domain Reference Architecture yet; none exists for document and records management. In `govstack:ra:credentials` it serves as the authoritative source behind a Credential Issuer for issued documents, through *Issued Document Access* in the Records Management extension.
 
 ## Covered
 
@@ -45,7 +45,7 @@ The Document Management Building Block performs no role in a Domain Reference Ar
 - **Archival Preservation**: organisational archive, integrity checks, format risk reports and transfer packages for an archive
 - **Records Audit Trail**: the complete, tamper-evident activity trail of Records Documents
 - **Inter-agency Document Exchange**: this Building Block's side of the exchange of records between administrations through the Information Mediator
-- **Issued Document Access**: this Building Block's side of access to issued documents for document wallets, as described in `govstack:ra:credentials`
+- **Issued Document Access**: this Building Block's side of access to issued documents for document wallets
 
 ## Not covered
 
@@ -59,7 +59,7 @@ The Document Management Building Block performs no role in a Domain Reference Ar
 | Notifying citizens by email or SMS | `govstack:spec:bb:messaging` |
 | Structured registry data about persons, businesses or assets | `govstack:spec:bb:digital-registries` |
 | Records of consent to process personal data | `govstack:spec:bb:consent` |
-| Holding credentials for citizens; credential schemas; the requester gateway | `govstack:spec:bb:wallet` and `govstack:ra:credentials` |
+| Holding credentials for citizens; credential schemas; the requester gateway | `govstack:spec:bb:wallet` |
 | Transport of exchanged documents between administrations | `govstack:spec:bb:information-mediator` |
 | Operation of the central government archive | The adopting government's archive authority |
 | Retention periods, classification schemes and the legal effect of a record | The adopting government |
